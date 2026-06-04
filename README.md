@@ -1,115 +1,29 @@
 # Chuva Viva
 
-## Projeto de Modelagem Matemática Aplicada ao Risco de Enchentes
+## Modelagem Matemática Aplicada ao Risco de Enchentes
 
-O **Chuva Viva** é um projeto desenvolvido em Python com o objetivo de aplicar conceitos de funções matemáticas em uma situação real: a análise do risco de enchentes.
+O **Chuva Viva** é um projeto desenvolvido em Python com o objetivo de calcular e analisar o risco de enchentes a partir de dados ambientais informados pelo usuário.
 
-O sistema permite que o usuário informe dados ambientais, como nível da água, chuva acumulada, umidade do solo e mês do ano. A partir desses valores, o programa calcula um índice de risco entre **0 e 100**, classifica o nível de perigo e gera gráficos para auxiliar na interpretação matemática dos resultados.
-
-Este projeto pode ser utilizado em sala de aula para demonstrar a aplicação prática de funções **polinomiais, exponenciais, logarítmicas e trigonométricas**.
+O sistema recebe valores como **nível da água**, **chuva acumulada**, **umidade do solo** e **mês do ano**. Com esses dados, calcula um índice de risco entre **0 e 100**, classifica o nível de perigo e gera gráficos para facilitar a interpretação dos resultados.
 
 ---
 
-# Objetivo do Projeto
+## Objetivo do Projeto
 
-O objetivo principal do projeto é mostrar como diferentes tipos de funções matemáticas podem ser usados para representar fenômenos relacionados ao risco de enchentes.
+O objetivo do projeto é aplicar funções matemáticas em uma situação real, mostrando como a modelagem pode auxiliar na análise de riscos ambientais.
 
-O sistema analisa quatro fatores principais:
+O sistema utiliza diferentes tipos de funções para representar fatores relacionados a enchentes:
 
-- Nível da água
-- Chuva acumulada
-- Umidade do solo
-- Mês do ano
-
-Cada fator é associado a uma função matemática diferente. Depois, os resultados são combinados em uma fórmula final ponderada, gerando um índice geral de risco.
+- **Função polinomial:** risco pelo nível da água;
+- **Função exponencial:** risco pela chuva acumulada;
+- **Função logarítmica:** risco pela umidade do solo;
+- **Função trigonométrica:** risco sazonal pelo mês do ano.
 
 ---
 
-# Conceitos Matemáticos Aplicados
+## Fórmula do Índice de Risco
 
-## 1. Função Polinomial
-
-A função polinomial é usada para calcular o risco relacionado ao **nível da água**.
-
-A ideia é que, quanto maior o nível da água, maior será o risco. Como a função usa uma potência ao quadrado, o risco cresce de forma mais intensa quando o nível da água se aproxima do limite máximo.
-
-Fórmula utilizada:
-
-```txt
-R(h) = 100 * (h / H)²
-```
-
-Onde:
-
-```txt
-h = nível atual da água
-H = altura máxima considerada
-R(h) = risco pelo nível da água
-```
-
-No projeto, a altura máxima considerada é de **100 cm**.
-
----
-
-## 2. Função Exponencial
-
-A função exponencial é usada para calcular o risco relacionado à **chuva acumulada**.
-
-A chuva acumulada pode aumentar rapidamente o risco de enchente. Por isso, a função exponencial é adequada, pois representa um crescimento acelerado.
-
-Quanto maior a quantidade de chuva em milímetros, maior será o risco calculado.
-
----
-
-## 3. Função Logarítmica
-
-A função logarítmica é usada para calcular o risco relacionado à **umidade do solo**.
-
-Quando o solo está muito seco, ele ainda consegue absorver parte da água da chuva. Porém, quando o solo já está muito úmido, sua capacidade de absorção diminui.
-
-A função logarítmica representa esse comportamento, pois cresce rapidamente no início e depois passa a crescer de forma mais lenta.
-
-Fórmula utilizada:
-
-```txt
-R(s) = 100 * log(s + 1) / log(101)
-```
-
-Onde:
-
-```txt
-s = umidade do solo em porcentagem
-R(s) = risco pela umidade do solo
-```
-
----
-
-## 4. Função Trigonométrica
-
-A função trigonométrica é usada para representar o risco relacionado ao **mês do ano**.
-
-Como os períodos de chuva podem seguir ciclos ao longo do ano, foi usada uma função cosseno para representar essa variação sazonal.
-
-Fórmula utilizada:
-
-```txt
-R(m) = 50 + 50 * cos(2π * (m - 1) / 12)
-```
-
-Onde:
-
-```txt
-m = mês do ano
-R(m) = risco relacionado ao mês
-```
-
----
-
-# Fórmula Final do Índice de Risco
-
-Depois de calcular os riscos separados, o sistema combina todos em uma fórmula ponderada.
-
-Fórmula final:
+O índice final é calculado por uma média ponderada:
 
 ```txt
 IRE = 0.45 * água + 0.30 * chuva + 0.15 * solo + 0.10 * mês
@@ -134,11 +48,7 @@ O nível da água recebe o maior peso, pois é o fator mais diretamente relacion
 
 ---
 
-# Classificação do Risco
-
-O índice final calculado fica entre **0 e 100**.
-
-A classificação é feita da seguinte forma:
+## Classificação do Risco
 
 ```txt
 0 a 25    -> Baixo
@@ -147,7 +57,7 @@ A classificação é feita da seguinte forma:
 76 a 100  -> Crítico
 ```
 
-Cada classificação também gera uma orientação:
+Orientações exibidas pelo sistema:
 
 ```txt
 Baixo     -> Monitoramento normal.
@@ -158,9 +68,7 @@ Crítico   -> Acionar plano de emergência.
 
 ---
 
-# Estrutura do Projeto
-
-O projeto foi dividido em arquivos para facilitar a organização do código.
+## Estrutura do Projeto
 
 ```txt
 projeto/
@@ -170,23 +78,15 @@ projeto/
 └── menu.py
 ```
 
----
+### main.py
 
-## main.py
+Arquivo principal do projeto. Ele inicia o sistema e conecta as funções dos outros módulos.
 
-Arquivo principal do projeto.
+### calculo.py
 
-É responsável por iniciar o sistema, exibir as opções principais e chamar as funções dos outros arquivos.
+Arquivo responsável pelos cálculos matemáticos, classificação do risco e geração das orientações.
 
-Para executar o projeto, este é o arquivo que deve ser iniciado.
-
----
-
-## calculo.py
-
-Arquivo responsável pelos cálculos matemáticos do projeto.
-
-Contém as funções:
+Principais funções:
 
 ```txt
 risco_por_agua()
@@ -198,213 +98,34 @@ classificar()
 orientar()
 ```
 
----
+### graficos.py
 
-## graficos.py
+Arquivo responsável pela geração dos gráficos das funções matemáticas e do histórico de análises.
 
-Arquivo responsável pela geração dos gráficos.
+### menu.py
 
-Ele gera gráficos das funções matemáticas e também gráficos com base no histórico das análises cadastradas pelo usuário.
-
----
-
-## menu.py
-
-Arquivo responsável pelo menu interativo do sistema.
-
-O menu permite que o usuário navegue usando as setas do teclado ou as teclas W e S.
+Arquivo responsável pelo menu interativo do sistema no terminal.
 
 ---
 
-# Bibliotecas Utilizadas
+## Funcionalidades
 
-O projeto utiliza algumas bibliotecas do Python.
+O sistema permite:
 
-## Bibliotecas padrão
-
-As bibliotecas abaixo já vêm instaladas com o Python:
-
-```txt
-os
-math
-msvcrt
-```
-
-A biblioteca `math` é usada para os cálculos matemáticos, como exponencial, logaritmo, cosseno e pi.
-
-A biblioteca `os` é usada para limpar a tela do terminal.
-
-A biblioteca `msvcrt` é usada para capturar as teclas pressionadas no menu interativo. Essa biblioteca funciona em sistemas Windows.
+- Ver uma explicação resumida do projeto;
+- Cadastrar uma análise manual;
+- Calcular o índice de risco de enchente;
+- Visualizar a classificação e a orientação;
+- Consultar o histórico de análises;
+- Gerar gráficos das funções matemáticas;
+- Gerar gráficos do histórico;
+- Visualizar as funções usadas no projeto.
 
 ---
 
-## Biblioteca externa
+## Entrada de Dados
 
-Para gerar os gráficos, o projeto usa a biblioteca:
-
-```txt
-matplotlib
-```
-
-Observação: o nome correto da biblioteca é `matplotlib`.
-
----
-
-# Como Instalar o Matplotlib
-
-Antes de executar o projeto, é recomendado instalar o `matplotlib`.
-
-Abra o terminal dentro da pasta do projeto e digite:
-
-```bash
-pip install matplotlib
-```
-
-Caso o comando acima não funcione, use:
-
-```bash
-python -m pip install matplotlib
-```
-
----
-
-# Como Executar o Projeto
-
-Para executar o projeto, abra o terminal dentro da pasta onde estão os arquivos:
-
-```txt
-main.py
-calculo.py
-graficos.py
-menu.py
-```
-
-Depois, digite:
-
-```bash
-python main.py
-```
-
-O sistema será iniciado no terminal.
-
----
-
-# Como Usar o Sistema
-
-Após executar o comando:
-
-```bash
-python main.py
-```
-
-Será exibido um menu interativo.
-
-Use as teclas:
-
-```txt
-Seta para cima   -> mover para cima
-Seta para baixo  -> mover para baixo
-Enter            -> selecionar uma opção
-Q                -> sair
-```
-
-Também é possível usar:
-
-```txt
-W -> mover para cima
-S -> mover para baixo
-```
-
----
-
-# Opções do Menu
-
-## Sobre o projeto
-
-Mostra uma explicação resumida sobre o funcionamento do Chuva Viva.
-
----
-
-## Cadastrar análise manual
-
-Permite inserir os dados ambientais para calcular o risco de enchente.
-
-O usuário deve informar:
-
-```txt
-Nível da água em cm
-Chuva acumulada em mm
-Umidade do solo em %
-Mês do ano
-```
-
-Exemplo:
-
-```txt
-Nível da água em cm: 80
-Chuva acumulada em mm: 60
-Solo úmido em %: 70
-Mês do ano: 1
-```
-
-Depois disso, o sistema calcula o índice final, mostra a classificação e exibe uma orientação.
-
----
-
-## Ver histórico
-
-Mostra todas as análises feitas durante a execução do programa.
-
-O histórico é mantido enquanto o programa estiver aberto.
-
----
-
-## Gerar gráficos das funções
-
-Gera gráficos mostrando o comportamento das funções matemáticas usadas no projeto.
-
-Os gráficos mostram como o risco varia conforme:
-
-```txt
-Nível da água
-Chuva acumulada
-Umidade do solo
-Mês do ano
-```
-
----
-
-## Gerar gráficos do histórico
-
-Gera gráficos com base nas análises cadastradas pelo usuário.
-
-O gráfico do histórico mostra a evolução dos índices de risco calculados.
-
-Também pode mostrar linhas de referência, como:
-
-```txt
-Limite de risco alto
-Risco atual
-Última análise
-```
-
----
-
-## Ver funções matemáticas
-
-Mostra no terminal as funções matemáticas utilizadas no projeto.
-
----
-
-## Sair
-
-Encerra o sistema.
-
----
-
-# Entrada de Dados
-
-Durante a análise manual, os valores esperados são:
+Durante a análise manual, o usuário deve informar:
 
 ```txt
 Nível da água: 0 a 100 cm
@@ -413,30 +134,13 @@ Umidade do solo: 0 a 100%
 Mês do ano: 1 a 12
 ```
 
-O sistema valida os dados para evitar valores inválidos.
+O sistema valida os valores para evitar entradas inválidas.
 
 ---
 
-# Saída de Dados
-
-Após o cadastro de uma análise, o sistema mostra:
+## Exemplo de Resultado
 
 ```txt
-Nível da água
-Chuva acumulada
-Umidade do solo
-Mês informado
-Riscos separados
-Índice final
-Classificação
-Orientação
-```
-
-Exemplo de saída:
-
-```txt
-RESULTADO
-
 Nível da água: 80.0 cm
 Chuva acumulada: 60.0 mm
 Solo úmido: 70.0%
@@ -455,7 +159,7 @@ Orientação: Emitir alerta para a região.
 
 ---
 
-# Geração dos Gráficos
+## Gráficos Gerados
 
 Os gráficos são salvos automaticamente na pasta:
 
@@ -477,46 +181,73 @@ Arquivos gerados:
 
 ---
 
-# Aplicação em Sala de Aula
+## Tecnologias Utilizadas
 
-Este projeto pode ser usado pelo professor de matemática para demonstrar a aplicação prática das funções estudadas em sala.
-
-## Possíveis atividades
-
-O professor pode pedir aos alunos que:
+Bibliotecas padrão do Python:
 
 ```txt
-1. Alterem os valores de entrada e observem como o índice final muda.
-2. Comparem o crescimento da função polinomial com a função exponencial.
-3. Analisem o comportamento da função logarítmica.
-4. Interpretem o ciclo da função trigonométrica.
-5. Observem os gráficos gerados pelo sistema.
-6. Discutam por que cada função foi escolhida para representar cada fator.
-7. Modifiquem os pesos da fórmula final e comparem os resultados.
+os
+math
+msvcrt
+```
+
+Biblioteca externa:
+
+```txt
+matplotlib
+```
+
+O projeto foi desenvolvido para execução no **Windows**, pois utiliza a biblioteca `msvcrt` para capturar as teclas do menu interativo.
+
+---
+
+## Como Instalar
+
+Abra o terminal na pasta do projeto e instale o `matplotlib`:
+
+```bash
+pip install matplotlib
+```
+
+Caso o comando acima não funcione, use:
+
+```bash
+python -m pip install matplotlib
 ```
 
 ---
 
-# Perguntas para Discussão Matemática
+## Como Executar
 
-Algumas perguntas que podem ser usadas em sala:
+Com todos os arquivos na mesma pasta, execute:
 
-```txt
-1. Por que o risco da água foi modelado com uma função polinomial?
-2. Por que a chuva acumulada pode ser representada por uma função exponencial?
-3. Qual é o comportamento da função logarítmica usada na umidade do solo?
-4. Como a função trigonométrica representa ciclos ao longo do ano?
-5. O que acontece com o índice final se o peso da chuva for aumentado?
-6. O que acontece se o solo estiver muito úmido, mas o nível da água estiver baixo?
-7. Qual fator tem maior influência no resultado final?
-8. Como os gráficos ajudam na interpretação do problema?
+```bash
+python main.py
 ```
 
 ---
 
-# Objetivo Pedagógico
+## Como Usar o Menu
 
-O projeto permite trabalhar os seguintes conteúdos:
+```txt
+Seta para cima   -> mover para cima
+Seta para baixo  -> mover para baixo
+Enter            -> selecionar
+Q                -> sair
+```
+
+Também é possível usar:
+
+```txt
+W -> mover para cima
+S -> mover para baixo
+```
+
+---
+
+## Aplicação Matemática
+
+O projeto demonstra, de forma prática, os seguintes conteúdos:
 
 ```txt
 Funções polinomiais
@@ -525,60 +256,56 @@ Funções logarítmicas
 Funções trigonométricas
 Interpretação de gráficos
 Modelagem matemática
-Programação aplicada à matemática
+Programação aplicada
 Análise de dados
-Tomada de decisão com base em números
+Tomada de decisão
 ```
 
 ---
 
-# Requisitos para Rodar o Projeto
+## possiveis duvidas
 
-Para executar o projeto, é necessário ter:
+### O que o projeto faz?
 
-```txt
-Python instalado
-Arquivos do projeto na mesma pasta
-Biblioteca matplotlib instalada
-Terminal ou prompt de comando
-Sistema Windows para usar o menu com msvcrt
-```
+O projeto calcula o risco de enchente com base em dados ambientais informados pelo usuário, como nível da água, chuva acumulada, umidade do solo e mês do ano.
 
----
+### Por que o índice vai de 0 a 100?
 
-# Comandos Principais
+A escala de 0 a 100 facilita a interpretação do risco, permitindo classificar o resultado como baixo, moderado, alto ou crítico.
 
-Instalar a biblioteca de gráficos:
+### Por que o nível da água tem maior peso?
 
-```bash
-pip install matplotlib
-```
+Porque o nível da água é o fator mais direto para identificar a possibilidade de enchente. Por isso, ele representa 45% do cálculo final.
 
-Executar o projeto:
+### Para que servem os gráficos?
 
-```bash
-python main.py
-```
+Os gráficos ajudam a visualizar o comportamento das funções matemáticas e mostram como cada variável influencia o risco de enchente.
 
----
+### O histórico fica salvo depois que o programa fecha?
 
-# Observação Sobre o Sistema Operacional
+Não. O histórico fica armazenado apenas durante a execução do programa. Ao fechar o sistema, os dados são apagados.
 
-O projeto foi feito para rodar no Windows, pois utiliza a biblioteca `msvcrt` para capturar as teclas do menu interativo.
+### O projeto funciona em qualquer sistema operacional?
 
----
+O projeto foi desenvolvido para Windows, pois usa a biblioteca `msvcrt` para controlar o menu interativo com o teclado.
 
-# Conclusão
+### Qual biblioteca precisa ser instalada?
 
-O projeto **Chuva Viva** mostra como a matemática pode ser aplicada em problemas reais, como o monitoramento do risco de enchentes.
+Apenas a biblioteca `matplotlib`, usada para gerar os gráficos.
 
-Por meio do uso de funções polinomiais, exponenciais, logarítmicas e trigonométricas, o sistema transforma dados ambientais em um índice de risco fácil de interpretar.
+### O projeto usa dados reais?
 
-Além disso, os gráficos gerados ajudam a visualizar o comportamento das funções, tornando o projeto útil tanto para a programação quanto para o estudo da matemática aplicada.
+O projeto trabalha com dados informados manualmente pelo usuário. Ele simula uma análise de risco com base em modelagem matemática.
 
 ---
 
-# Integrantes
+## Conclusão
+
+O **Chuva Viva** mostra como a matemática e a programação podem ser aplicadas na análise de um problema real. Por meio de funções matemáticas e gráficos, o sistema transforma dados ambientais em um índice de risco simples de entender e útil para tomada de decisão.
+
+---
+
+## Integrantes
 
 ```txt
 Bruno Guilherme Gonçalves - RM573697

@@ -38,7 +38,7 @@ def graficos_funcoes(historico):
         pausar()
         return
 
-    pasta = "graficos_chuva_viva"
+    pasta = os.path.join("graficos_chuva_viva", "funcoes")
     os.makedirs(pasta, exist_ok=True)
 
     aguas = list(range(0, 101))
@@ -52,7 +52,7 @@ def graficos_funcoes(historico):
         "Risco pelo nivel da agua",
         "Nivel da agua",
         "Risco",
-        pasta + "/01_risco_agua.png"
+        os.path.join(pasta, "01_risco_agua.png")
     )
 
     criar_grafico(
@@ -61,7 +61,7 @@ def graficos_funcoes(historico):
         "Risco pela chuva acumulada",
         "Chuva em mm",
         "Risco",
-        pasta + "/02_risco_chuva.png"
+        os.path.join(pasta, "02_risco_chuva.png")
     )
 
     criar_grafico(
@@ -70,7 +70,7 @@ def graficos_funcoes(historico):
         "Risco pela umidade do solo",
         "Solo umido",
         "Risco",
-        pasta + "/03_risco_solo.png"
+        os.path.join(pasta, "03_risco_solo.png")
     )
 
     criar_grafico(
@@ -79,7 +79,7 @@ def graficos_funcoes(historico):
         "Risco pelo mes do ano",
         "Mes",
         "Risco",
-        pasta + "/04_risco_mes.png"
+        os.path.join(pasta, "04_risco_mes.png")
     )
 
     criar_grafico(
@@ -88,7 +88,7 @@ def graficos_funcoes(historico):
         "Indice final por nivel da agua",
         "Nivel da agua",
         "Indice",
-        pasta + "/05_indice_final.png"
+        os.path.join(pasta, "05_indice_final.png")
     )
 
     print("Graficos das funcoes gerados.")
@@ -111,7 +111,7 @@ def graficos_historico(historico):
         pausar()
         return
 
-    pasta = "graficos_chuva_viva"
+    pasta = os.path.join("graficos_chuva_viva", "historico")
     os.makedirs(pasta, exist_ok=True)
 
     analises = list(range(1, len(historico) + 1))
@@ -156,7 +156,7 @@ def graficos_historico(historico):
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
-    plt.savefig(pasta + "/06_historico.png")
+    plt.savefig(os.path.join(pasta, "06_historico.png"))
     plt.close()
 
     ultimo = historico[-1]["partes"]
@@ -173,7 +173,7 @@ def graficos_historico(historico):
     plt.ylim(0, 100)
     plt.legend()
     plt.tight_layout()
-    plt.savefig(pasta + "/07_ultima_analise.png")
+    plt.savefig(os.path.join(pasta, "07_ultima_analise.png"))
     plt.close()
 
     print("Graficos do historico gerados.")
